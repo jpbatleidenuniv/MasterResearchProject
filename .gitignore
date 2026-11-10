@@ -11,9 +11,12 @@ wheels/
 
 # Data files
 *.hdf5
+data/
 
 # Documents
+docs/
 *.pdf
 
 # Images
+images/
 *.png
