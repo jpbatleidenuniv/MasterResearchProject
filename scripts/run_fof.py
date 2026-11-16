@@ -20,7 +20,7 @@ from mrp.swift_utils import load_region, sim_files_from_name, subvolume_regions
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--sim", default="L25m7")
+    p.add_argument("--sim", default="L025_m7")
     p.add_argument("--snapshot", type=int, default=127)
     p.add_argument(
         "--tile", default="4", help="tile index, or 'all' for the entire box"
