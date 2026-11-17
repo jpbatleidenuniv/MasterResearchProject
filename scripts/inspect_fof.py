@@ -39,7 +39,7 @@ from mrp.swift_utils import load_region, sim_files_from_name, subvolume_regions
 
 def main():
     p = argparse.ArgumentParser()
-    p.add_argument("--sim", default="L25m7")
+    p.add_argument("--sim", default="L025_m7")
     p.add_argument("--snapshot", type=int, default=127)
     p.add_argument("--tile", default="4", help="tile index or 'all'")
     p.add_argument("--n-side", type=int, default=3)
@@ -104,6 +104,21 @@ def main():
     print_group_table(rows)
 
     if args.group_id is not None:
+        for gid in args.group_id:
+            idx = np.flatnonzero(labels == gid)
+            print(f"\nGroup {gid}: {idx.size} stars")
+            print(
+                f"{'particle_id':>12} {'x':>10} {'y':>10} {'z':>10} {'mass[Msun]':>12}"
+            )
+            for k in idx:
+                print(
+                    f"{stars.particle_ids.value[k]:>12} {pos[k, 0]:>10.2f} {pos[k, 1]:>10.2f} "
+                    f"{pos[k, 2]:>10.2f} {masses[k]:>12.3e}"
+                )
+            print(
+                f"raw z range: {pos[idx, 2].min():.2f} to {pos[idx, 2].max():.2f} "
+                f"(box = {box_kpc[2]:.1f})"
+            )
         fig = plot_group_projections(
             pos, labels, args.group_id, sentinel, box_kpc, l_link=args.l_link_kpc
         )
